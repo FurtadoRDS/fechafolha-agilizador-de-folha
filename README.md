@@ -6,15 +6,17 @@ Aplicação web para fechar salários e comissões de redes de lojas no fim do m
 
 ## O que ela faz
 
-- Cadastra várias lojas, com troca rápida entre elas e uma visão consolidada da rede.
-- Cadastra vendedores com total vendido, salário base e comissão em porcentagem ou valor fixo.
-- Calcula na hora as comissões, o total a pagar e a participação da equipe nas vendas da loja.
-- Exporta o fechamento em Excel em dois formatos: um compacto, para ler no celular e mandar pelo WhatsApp, e um completo, para o computador. As planilhas já saem com as fórmulas de soma.
-- Guarda os dados no próprio navegador (localStorage). Nada vai para um servidor, e os dados não sincronizam entre aparelhos.
+- Confere a conta: a folha de uma loja só fecha quando as vendas da loja, menos as vendas lançadas pelos vendedores, dão zero.
+- Calcula a comissão de cada vendedor, em porcentagem ou valor fixo, e soma o salário base.
+- Guarda uma folha por mês. Abrir o mês seguinte copia lojas, equipe, taxas e salários, e só as vendas são digitadas de novo.
+- Aceita digitação de planilha: Enter desce uma linha, e os valores podem ser uma soma, como `12.000+8.350`.
+- Envia a folha fechada como imagem para o WhatsApp, recibo de cada vendedor ou planilha do Excel com as fórmulas.
+- Funciona no computador e no celular.
+- Salva os dados no próprio navegador (localStorage). Nada vai para um servidor, e os dados não sincronizam entre aparelhos. Para levar a folha a outro computador, há "Baixar cópia" e "abrir uma cópia".
 
 ## Tecnologias
 
-React, TypeScript, Tailwind CSS e Vite. As planilhas são geradas com xlsx-js-style, e os ícones são do Lucide.
+React, TypeScript, Tailwind CSS e Vite. As planilhas são geradas com xlsx-js-style, e as imagens são desenhadas em canvas. As fontes, Source Serif 4 e Source Sans 3, vão junto com o projeto pelo Fontsource.
 
 ## Como rodar
 
@@ -32,14 +34,17 @@ npm run build
 npm run preview
 ```
 
-`npm run lint` faz a checagem de tipos do TypeScript.
+`npm run lint` faz a checagem de tipos do TypeScript. `npm test` testa as contas, a leitura de valores, os meses e a conversão dos dados salvos pela versão anterior.
 
 ## Estrutura
 
 ```text
 src/
-  components/   telas e modais: lojas, vendedores e visão consolidada
-  hooks/        useLocalStorage, que salva os dados no navegador
-  types/        tipos usados no fechamento
-  utils/        formatação de valores e exportação para Excel
+  components/         telas do computador e peças usadas nas duas versões
+  components/phone/   telas do celular
+  hooks/              dados salvos, endereço de cada tela e ações da folha
+  types/              tipos da folha
+  utils/              contas, meses, leitura de valores, imagens e planilha
 ```
+
+As regras do visual estão em [DESIGN.md](DESIGN.md).
