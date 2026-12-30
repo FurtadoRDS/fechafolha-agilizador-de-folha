@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { CommissionType, Seller } from '../types/closing';
-import { formatBRL, parseNumberInput } from '../utils/formatters';
+import { formatBRL, formatNumberBR, parseNumberInput } from '../utils/formatters';
 import { X, Calculator, UserCheck, Check, AlertCircle } from 'lucide-react';
 
 interface EditSellerModalProps {
@@ -28,10 +28,14 @@ export const EditSellerModal: React.FC<EditSellerModalProps> = ({
   useEffect(() => {
     if (seller) {
       setName(seller.name);
-      setSalesAmount(seller.salesAmount ? String(seller.salesAmount) : '');
-      setBaseSalary(seller.baseSalary ? String(seller.baseSalary) : '');
+      setSalesAmount(seller.salesAmount ? formatNumberBR(seller.salesAmount) : '');
+      setBaseSalary(seller.baseSalary ? formatNumberBR(seller.baseSalary) : '');
       setCommissionType(seller.commissionType || 'percentage');
-      setCommissionRate(seller.commissionRate ? String(seller.commissionRate) : '');
+      setCommissionRate(
+        seller.commissionRate
+          ? seller.commissionRate.toLocaleString('pt-BR', { maximumFractionDigits: 4 })
+          : ''
+      );
       setNotes(seller.notes || '');
       setError('');
     }

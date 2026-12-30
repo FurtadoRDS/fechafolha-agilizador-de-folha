@@ -72,6 +72,12 @@ export const parseNumberInput = (input: string | number | undefined | null): num
     return isNaN(val) ? 0 : val;
   }
 
+  // Se tem apenas ponto, em grupos de três: é milhar.
+  // Ex: "1.850" -> 1850 e "1.234.567" -> 1234567
+  if (/^-?\d{1,3}(\.\d{3})+$/.test(cleaned)) {
+    return parseFloat(cleaned.replace(/\./g, ''));
+  }
+
   // Se tem apenas ponto: pode ser decimal "1500.50"
   const val = parseFloat(cleaned);
   return isNaN(val) ? 0 : val;

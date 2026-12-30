@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { X, Store as StoreIcon, AlertCircle, Check } from 'lucide-react';
 import { Store } from '../types/closing';
-import { parseNumberInput } from '../utils/formatters';
+import { formatNumberBR, parseNumberInput } from '../utils/formatters';
 
 interface StoreModalProps {
   isOpen: boolean;
@@ -28,7 +28,7 @@ export const StoreModal: React.FC<StoreModalProps> = ({
   useEffect(() => {
     if (storeToEdit) {
       setName(storeToEdit.name);
-      setTotalSales(storeToEdit.totalSales ? String(storeToEdit.totalSales) : '');
+      setTotalSales(storeToEdit.totalSales ? formatNumberBR(storeToEdit.totalSales) : '');
       setPeriod(storeToEdit.period || '');
     } else {
       setName('');
