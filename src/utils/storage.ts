@@ -10,6 +10,9 @@ const OLD_KEYS = ['fechafolha_stores_v1', 'otica_folha_stores_v1'];
 
 export const MAX_NAME_LENGTH = 80;
 
+/** O nome do vendedor leva a observação junto, entre parênteses. */
+export const MAX_SELLER_LENGTH = 160;
+
 export const newId = (prefix: 'store' | 'seller'): string =>
   `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
 
@@ -95,8 +98,8 @@ const readStore = (raw: Raw): Store => ({
 
 const readSeller = (raw: Raw): Seller => ({
   id: text(raw.id) || newId('seller'),
-  name: text(raw.name) || 'Sem nome',
-  notes: text(raw.notes, 200),
+  name: text(raw.name, MAX_SELLER_LENGTH) || 'Sem nome',
+  notes: text(raw.notes, MAX_SELLER_LENGTH),
   sales: cents(raw.sales),
   commission: readCommission(raw.commission),
   baseSalary: cents(raw.baseSalary) ?? 0,
@@ -146,8 +149,8 @@ const fromOldStore = (old: Raw): Store => ({
   sellers: (Array.isArray(old.sellers) ? old.sellers : []).filter(isRecord).map(
     (seller): Seller => ({
       id: text(seller.id) || newId('seller'),
-      name: text(seller.name) || 'Sem nome',
-      notes: text(seller.notes, 200),
+      name: text(seller.name, MAX_SELLER_LENGTH) || 'Sem nome',
+      notes: text(seller.notes, MAX_SELLER_LENGTH).replace(/[()]/g, ''),
       sales: fromReais(seller.salesAmount) || null,
       commission:
         seller.commissionType === 'fixed'
